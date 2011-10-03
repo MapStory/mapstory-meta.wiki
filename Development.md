@@ -16,6 +16,10 @@ These docs should be moved to a more appropriate place.
         GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
         GEONODE_CLIENT_LOCATION = "/static/static/"
 
+* Add the parent directory to your Python path:
+
+        export PYTHONPATH=../
+
 * Run paster.
 
         paster serve --reload dev-paste.ini
