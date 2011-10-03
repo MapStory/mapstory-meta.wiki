@@ -7,15 +7,15 @@ These docs should be moved to a more appropriate place.
 * Clone GeoNode, check out the mapstory branch, and build as described in the main readme.
 * Clone the mapstory project, activate the GeoNode virtual env, and then run the following:
 
-    python manage.py syncdb
-    python manage.py collectstatic -v0
+        python manage.py syncdb
+        python manage.py collectstatic -v0
 
 * Create a `local_settings.py` with something like the following (this assumes you are running Tomcat with GeoServer & GeoNetwork):
 
-    GEOSERVER_BASE_URL = "http://localhost:8080/geoserver/"
-    GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
-    GEONODE_CLIENT_LOCATION = "/static/static/"
+        GEOSERVER_BASE_URL = "http://localhost:8080/geoserver/"
+        GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
+        GEONODE_CLIENT_LOCATION = "/static/static/"
 
 * Run paster.
 
-    paster serve --reload dev-paste.ini
+        paster serve --reload dev-paste.ini
