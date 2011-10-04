@@ -1,5 +1,5 @@
 # Simple Updates
-** Just mapstory, no "core" changes **
+**Just mapstory, no "core" changes**
 
     $ ssh mapstory.demo.opengeo.org
     $ cd /var/www/mapstory/wsgi/mapstory
@@ -7,7 +7,7 @@
     $ sudo /var/lib/geonode/bin/python manage.py collectstatic -v0
 
 # Full Updates
-** GeoNode + GeoServer + MapStory custom theme and templates **
+**GeoNode + GeoServer + MapStory custom theme and templates**
 
 1. Rebuild GeoNode .tar.gz archive from opengeo's mapstory branch
 
