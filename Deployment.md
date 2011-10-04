@@ -11,8 +11,8 @@
 
 1. Rebuild GeoNode .tar.gz archive from opengeo's mapstory branch
 
-    (geonode) $ paver name=GeoNode_MapStory_2 make_release
-    (geonode) $ ls shared/GeoNode_MapStory_2.tar.gz
+>       (geonode) $ paver name=GeoNode_MapStory_2 make_release
+>       (geonode) $ ls shared/GeoNode_MapStory_2.tar.gz
 
 2. Use geonode-deb to build a debian package for GeoNode.  For mapstory custom builds we are using the +mapstoryN suffix (each N should be an incremented number, we started at 1.  You can see the current installed version on the demo server with `dpkg-query -l geonode`.
 
