@@ -1,4 +1,6 @@
-# Simple Updates
+# Deployment
+
+## Simple Updates
 **Just mapstory, no "core" changes**
 
     $ ssh mapstory.demo.opengeo.org
@@ -6,7 +8,7 @@
     $ sudo git pull
     $ sudo /var/lib/geonode/bin/python manage.py collectstatic -v0
 
-# Full Updates
+## Full Updates
 **GeoNode + GeoServer + MapStory custom theme and templates**
 
 1. Rebuild GeoNode .tar.gz archive from opengeo's mapstory branch
