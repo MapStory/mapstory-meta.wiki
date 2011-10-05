@@ -21,6 +21,6 @@
 
 3. Upload geonode*.deb to server and install with `sudo dpkg -i geonode-1.1+RC2-mapstoryN.deb` dpkg will probably prompt you to review changes for the config files where they differ (most of them do.)  We are probably going to want to just stick with our configurations for the most part.  If you're not sure though, please ask dwins or jjohnson about it.
 
-> **Note** We have had some issues with the installer overwriting the geoserver configuration in `/etc/geonode/geoserver/web.xml` with an outdated and incompatible version of the file.  There's a copy of the updated version in ~dwinslow/web.xml
+> **Note** We have had some issues with the installer overwriting the geoserver configuration in `/etc/geonode/geoserver/web.xml` with an outdated and incompatible version of the file.  There's a copy of the updated version in `~dwinslow/web.xml`
 
 4. Re-run the collectstatic script as described in the "Simple Updates" section above.
