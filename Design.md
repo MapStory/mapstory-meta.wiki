@@ -1,3 +1,7 @@
+## Contents
+1. <a href="#wiki-controls">Time controls</a>
+1. <a href="#wiki-composer">Composer with timeline and annotations</a> 
+
 ## <span id="controls">Time controls</span>
 
 **Time controls** exist alongside the existing spatial controls. 
@@ -26,8 +30,14 @@ The time range specifies the start and end times of the animation. Selecting a d
 
 The animation options allow for defining the interval of play. For example, features spanning three hours within the data should be displayed per second of playback.
 
-## <span id="controls">Composer with timeline</a>
+## <span id="composer">Composer with timeline and annotations</a>
 
 ![Composer with timeline, overview](https://img.skitch.com/20111006-pg7byf1e5yqu6crpuq476p9s9s.png)
+
+This design adds a timeline component to the bottom of the current GeoNode map composer. From here (1.0) users can configure which layers are displayed in the timeline, filter those layers to narrow what is displayed in the timeline, and add notes to the map and/or timeline.
+
+The range of what is displayed on the timeline (and, by extension, on the map above) is controlled by a range control on the left of the timeline (2.0) that also includes a play button. The center of the timeline should synchronize with the playhead in the <a href="wiki-controls">time controls</a> The play/stop actions  and the range control (if the ranged play control is activated) should also synchronize.
+
+Selecting an item from the timeline should recenter the map to include the corresponding feature within the map extent and open up the corresponding pop-up on the map. If no geometry corresponds to the selected item on the timeline (as may be the case with some notes) then the pop-up should open above the timeline item (or as an unanchored pop-up, depending on implementation concerns).
 
 ![Composer with timeline, details](https://img.skitch.com/20111006-r9xqitjafcy7b5tk1k7h8f3fcb.png)
