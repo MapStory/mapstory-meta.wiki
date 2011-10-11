@@ -1,6 +1,7 @@
 ## Contents
 1. <a href="#wiki-controls">Time controls</a>
-1. <a href="#wiki-composer">Composer with timeline and annotations</a> 
+1. <a href="#wiki-composer">Composer with timeline and annotations</a>
+1. <a href="#wiki-spatiotemporal-notes">"Events" layers</a>
 
 ## <span id="controls">Time controls</span>
 
@@ -41,3 +42,9 @@ The range of what is displayed on the timeline (and, by extension, on the map ab
 Selecting an item from the timeline should recenter the map to include the corresponding feature within the map extent and open up the corresponding pop-up on the map. If no geometry corresponds to the selected item on the timeline (as may be the case with some notes) then the pop-up should open above the timeline item (or as an unanchored pop-up, depending on implementation concerns).
 
 ![Composer with timeline, details](https://img.skitch.com/20111006-r9xqitjafcy7b5tk1k7h8f3fcb.png)
+
+## <span id="spatiotemporal-notes">"Events" layers</span>
+
+To support story-telling in temporally enabled maps, we'll be allowing users to add "events" or "notes" layers to maps which are populated by the user drawing and temporally positioning thoughts free-hand, rather than loading a database table etc.  Other than their fixed schema and editability, these layers are similar to other datasets in MapStory - they can be animated, show up on the timeline, allow styling, etc.
+
+For implementation details on notes layers, see [[NotesLayers]].
