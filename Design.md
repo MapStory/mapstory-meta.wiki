@@ -56,5 +56,5 @@ As shown in [the animation](http://projects.opengeo.org/common/design/mapstory-n
 
 ![Note authoring details](https://img.skitch.com/20111031-p11hxpgbyd2pcxejcsj3uj3kp3.png)
 
-### Editing a note
+### Editing (or deleting) a note
 Again, as shown in [the animation](http://projects.opengeo.org/common/design/mapstory-notes-animation-20111031.swf), selecting a note as someone with authorship permissions brings up a popup with an edit feature (3.0c above) that provides a delete option if the edit state (3.0b) is activated. Deleting a note should prompt for confirmation.
