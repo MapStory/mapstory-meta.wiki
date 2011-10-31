@@ -1,3 +1,7 @@
+## Design
+
+See [https://github.com/opengeo/mapstory/wiki/Design#wiki-notes](design wiki page) for details.
+
 ## Schema
 Events layers have a fixed schema:
 * `title`: String
