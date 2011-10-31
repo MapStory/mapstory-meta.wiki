@@ -1,7 +1,7 @@
 ## Contents
 1. <a href="#wiki-controls">Time controls</a>
-1. <a href="#wiki-composer">Composer with timeline and annotations</a>
-1. <a href="#wiki-spatiotemporal-notes">"Events" layers</a>
+1. <a href="#wiki-timeline">Timeline</a>
+1. <a href="#wiki-notes">Notes (aka, 'Events layer')</a>
 
 ## <span id="controls">Time controls</span>
 
@@ -31,7 +31,7 @@ The time range specifies the start and end times of the animation. Selecting a d
 
 The animation options allow for defining the interval of play. For example, features spanning three hours within the data should be displayed per second of playback.
 
-## <span id="composer">Composer with timeline and annotations</a>
+## <span id="timeline">Timeline with notes</a>
 
 ![Composer with timeline, overview](https://img.skitch.com/20111006-pg7byf1e5yqu6crpuq476p9s9s.png)
 
@@ -41,10 +41,10 @@ The range of what is displayed on the timeline (and, by extension, on the map ab
 
 Selecting an item from the timeline should recenter the map to include the corresponding feature within the map extent and open up the corresponding pop-up on the map. If no geometry corresponds to the selected item on the timeline (as may be the case with some notes) then the pop-up should open above the timeline item (or as an unanchored pop-up, depending on implementation concerns).
 
-![Composer with timeline, details](https://img.skitch.com/20111006-r9xqitjafcy7b5tk1k7h8f3fcb.png)
+## <span id="notes">Notes</span>
 
-## <span id="spatiotemporal-notes">"Events" layers</span>
+To support storytelling in temporally-enabled maps, we'll be allowing users to add "events" or "notes" layers to maps. These are drawn by the user free-hand, rather than loading a database table etc.  Other than their fixed schema and editability, these layers are similar to other datasets in MapStory - they can be animated, show up on the timeline, allow styling, etc. **[See animated demonstration of notes.](http://projects.opengeo.org/common/design/mapstory-notes-animation-20111031.swf)**
 
-To support story-telling in temporally enabled maps, we'll be allowing users to add "events" or "notes" layers to maps which are populated by the user drawing and temporally positioning thoughts free-hand, rather than loading a database table etc.  Other than their fixed schema and editability, these layers are similar to other datasets in MapStory - they can be animated, show up on the timeline, allow styling, etc.
+![Composer with timeline, overview](https://img.skitch.com/20111031-n85nxycnhjrcttbbpnb628a91i.png)
 
 For implementation details on notes layers, see [[NotesLayers]].
