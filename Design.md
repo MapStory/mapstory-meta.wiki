@@ -43,8 +43,18 @@ Selecting an item from the timeline should recenter the map to include the corre
 
 ## <span id="notes">Notes</span>
 
-To support storytelling in temporally-enabled maps, we'll be allowing users to add "events" or "notes" layers to maps. These are drawn by the user free-hand, rather than loading a database table etc.  Other than their fixed schema and editability, these layers are similar to other datasets in MapStory - they can be animated, show up on the timeline, allow styling, etc. **[See animated demonstration of notes.](http://projects.opengeo.org/common/design/mapstory-notes-animation-20111031.swf)**
+To support storytelling in temporally-enabled maps, we'll be allowing users to add "events" or "notes" layers to maps. These are drawn by the user free-hand, rather than loading a database table etc.  Other than their fixed schema and editability, these layers are similar to other datasets in MapStory - they can be animated, show up on the timeline, allow styling, etc. **[See animated demonstration of notes.](http://projects.opengeo.org/common/design/mapstory-notes-animation-20111031.swf)** 
+
+For implementation details on notes layers, see [[NotesLayers]].
 
 ![Composer with timeline, overview](https://img.skitch.com/20111031-n85nxycnhjrcttbbpnb628a91i.png)
 
-For implementation details on notes layers, see [[NotesLayers]].
+### Creating a note
+As shown in [the animation](http://projects.opengeo.org/common/design/mapstory-notes-animation-20111031.swf), the user first chooses an item from the Notes menu (1.2a below). If a geographic option is selected (point, line, or polygon) than the user is prompted (ideally with a tooltip on the cursor) to draw the feature on the map, then a popup appears (3.0b below) with fields for title, description, start date and (optionally) end date; if the option selected is an event, then an unanchored popup (similar to 3.0b) appears. Once a note is created it appears in the timeline and (if it corresponds to a geographic feature) on the map as well.
+
+**Date and time fields** should accept years, months, and days at whatever resolution desired. In effect, it should be possible to add only a year, only a year and month, a full date, or a full date and specific time without being prompted for more specific details. For example, adding an event for January 1904 should not require specifying a date and time.
+
+![Note authoring details](https://img.skitch.com/20111031-p11hxpgbyd2pcxejcsj3uj3kp3.png)
+
+### Editing a note
+Again, as shown in [the animation](http://projects.opengeo.org/common/design/mapstory-notes-animation-20111031.swf), selecting a note as someone with authorship permissions brings up a popup with an edit feature (3.0c above) that provides a delete option if the edit state (3.0b) is activated. Deleting a note should prompt for confirmation.
