@@ -16,6 +16,10 @@ These docs should be moved to a more appropriate place.
         GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
         GEONODE_CLIENT_LOCATION = "/static/static/"
 
+* If you are running Tomcat, make sure to change catalina.sh and add:
+
+        CATALINA_OPTS="-Xmx512m -XX:MaxPermSize=128m -XX:CompileCommand=exclude,net/sf/saxon/event/ReceivingContentHandler.startElement"
+
 * If you want to use a local geonode-client in debug mode then use:
 
         GEONODE_CLIENT_LOCATION = "http://localhost:8080/"
