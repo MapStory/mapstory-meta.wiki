@@ -16,17 +16,9 @@ These docs should be moved to a more appropriate place.
         GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
         GEONODE_CLIENT_LOCATION = "/static/static/"
 
-* If you want to work off the remote services and use a local geonode-client (mapstory branch) use:
+* If you want to use a local geonode-client in debug mode then use:
 
-        GEOSERVER_BASE_URL = "http://mapstory.demo.opengeo.org/geoserver/"
-        GEONETWORK_BASE_URL = "http://mapstory.demo.opengeo.org/geonetwork/"
         GEONODE_CLIENT_LOCATION = "http://localhost:8080/"
-
-* Also change the following in dev-paste.ini when using the remote services:
-
-        [app:gsproxy_app]
-        use=egg:Paste#proxy
-        address=http://mapstory.demo.opengeo.org/geoserver/
 
 * Add the parent directory to your Python path:
 
