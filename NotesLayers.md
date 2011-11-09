@@ -14,6 +14,7 @@ All fields on event features are directly editable by the user, no saving the â€
 ## Layer Creation
 
 The MapStory branch of GeoNode (https://github.com/opengeo/geonode/tree/mapstory) already has a service to allow authenticated users to create layers.  It currently expects a form POST request at `/data/create_layer` with the following fields
+
 * `workspace`: name of the geoserver workspace to use
 * `store`: name of the geoserver store to use
 * `name`: name of the featuretype/layer to create
@@ -22,5 +23,11 @@ The MapStory branch of GeoNode (https://github.com/opengeo/geonode/tree/mapstory
 * `attribute_dict`: specifies the schema as a series of name/type pairs where each pair is separated by a colon and the pairs are separated by commas.  types are specified as the Java type that will be used to represent each field - `java.lang.String` for text fields, `com.vividsolutions.jts.geom.Geometry` for geometries, `java.util.Date` for timestamps.  So for example:
 
     title:java.lang.String,the_geom:com.vividsolutions.jts.geom.Geometry,timestamp:java.util.Date
+
+While the options to specify the `workspace`,`store`, and `nativeName` will still be respected if provided, the end point should use the default target store as defined in `settings.DB_DATASTORE_NAME`.
+
+The HTTP response for this request will either be a 401 or a 'standard' JSON response object with status 200. This object will contain a boolean `success` property and an array `errors` property. For example:
+
+    { success : 'false', errors : ['Specified store "blah" not found'] }
 
 Most of the fields in the API request will probably be fixed for this usage - weâ€™ll need to make some tweaks to the GeoNode setup to ensure that an appropriate target store exists (and deliberate on whether it will be shared with geonode uploads, etc.)
