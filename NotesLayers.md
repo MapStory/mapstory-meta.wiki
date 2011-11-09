@@ -24,10 +24,16 @@ The MapStory branch of GeoNode (https://github.com/opengeo/geonode/tree/mapstory
 
     >title:java.lang.String,the_geom:com.vividsolutions.jts.geom.Geometry,timestamp:java.util.Date
 
-While the options to specify the `workspace`,`store`, and `nativeName` will still be respected if provided, the end point should use the default target store as defined in `settings.DB_DATASTORE_NAME`.
+While the options to specify the `workspace`,`store`, and `nativeName` will still be respected if provided, the end point should use the following defaults.
+
+* `workspace` is None (catalog will choose the default)
+* `store` as defined in `settings.DB_DATASTORE_NAME`
+* `name` for `nativeName`
 
 The HTTP response for this request will either be a 401 or a 'standard' JSON response object with status 200. This object will contain a boolean `success` property and an array `errors` property. For example:
 
     { success : 'false', errors : ['Specified store "blah" not found'] }
 
 Most of the fields in the API request will probably be fixed for this usage - we’ll need to make some tweaks to the GeoNode setup to ensure that an appropriate target store exists (and deliberate on whether it will be shared with geonode uploads, etc.)
+
+The proposed name of the layer will be 'annotations_{map}' where {map} is the map id.
