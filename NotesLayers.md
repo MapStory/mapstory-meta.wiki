@@ -22,7 +22,7 @@ The MapStory branch of GeoNode (https://github.com/opengeo/geonode/tree/mapstory
 * `srs`: EPSG code for the SRS to use, including EPSG: prefix
 * `attribute_dict`: specifies the schema as a series of name/type pairs where each pair is separated by a colon and the pairs are separated by commas.  types are specified as the Java type that will be used to represent each field - `java.lang.String` for text fields, `com.vividsolutions.jts.geom.Geometry` for geometries, `java.util.Date` for timestamps.  So for example:
 
-    title:java.lang.String,the_geom:com.vividsolutions.jts.geom.Geometry,timestamp:java.util.Date
+    >title:java.lang.String,the_geom:com.vividsolutions.jts.geom.Geometry,timestamp:java.util.Date
 
 While the options to specify the `workspace`,`store`, and `nativeName` will still be respected if provided, the end point should use the default target store as defined in `settings.DB_DATASTORE_NAME`.
 
