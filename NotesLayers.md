@@ -20,6 +20,8 @@ The MapStory branch of GeoNode (https://github.com/opengeo/geonode/tree/mapstory
 * `name`: name of the featuretype/layer to create
 * `nativeName`: name of the backing storage unit that will be created (database table, shapefile, etc.)
 * `srs`: EPSG code for the SRS to use, including EPSG: prefix
+* `timeAttribute`: if provided, ensure the time dimension is set to this attribute (must match an attribute name provided in the `attribute_dict` field.
+* `timePresentation`: set the time dimension presentation. One of (LIST,DISCRETE_INTERVAL,CONTINUOUS_INTERVAL). Defaults to LIST.
 * `attribute_dict`: specifies the schema as a series of name/type pairs where each pair is separated by a colon and the pairs are separated by commas.  types are specified as the Java type that will be used to represent each field - `java.lang.String` for text fields, `com.vividsolutions.jts.geom.Geometry` for geometries, `java.util.Date` for timestamps.  So for example:
 
     >title:java.lang.String,the_geom:com.vividsolutions.jts.geom.Geometry,timestamp:java.util.Date
