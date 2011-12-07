@@ -21,7 +21,7 @@ These docs should be moved to a more appropriate place.
 
 * Start up Postgres using:
 
-       ./opt/opengeo/pgsql/8.4/scripts/pg_start_server.sh
+        ./opt/opengeo/pgsql/8.4/scripts/pg_start_server.sh
 
 ### Running MapStory in Development Mode
 
