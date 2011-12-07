@@ -7,11 +7,11 @@ These docs should be moved to a more appropriate place.
 * Create a directory under /var/lib/geoserver/geonode-data and give it the appropriate permissions (e.g. the user running Jetty as the owner)
 * Use rsync to get the data_dir from the dev server and put it locally:
 
-      rsync -Pr -e 'ssh -p 7777' user@mapstory.demo.opengeo.org:/var/lib/geoserver/geonode-data /var/lib/geoserver
+        rsync -Pr -e 'ssh -p 7777' user@mapstory.demo.opengeo.org:/var/lib/geoserver/geonode-data /var/lib/geoserver
 
 * Take the PostGIS dump from the demo server using scp:
 
-   scp -p 7777 user@mapstory.demo.opengeo.org:~ischneider/geonode.dump  .
+        scp -p 7777 user@mapstory.demo.opengeo.org:~ischneider/geonode.dump  .
 
 * Create a geocode user (with the same password as on demo/dev, can be retrieved by looking at the HTML source in the GeoServer web admin and searching for passed) in your local PostGIS database, also create a database called geonode based on the PostGIS template. If you are running the Suite PostGIS, make sure to change the port from 54321 to 5432 using the Dashboard.
 
