@@ -7,7 +7,8 @@ These docs should be moved to a more appropriate place.
 * Create a directory under /var/lib/geoserver/geonode-data and give it the appropriate permissions (e.g. the user running Jetty as the owner)
 * Use rsync to get the data_dir from the dev server and put it locally:
 
-        rsync -Pr -e 'ssh -p 7777' user@mapstory.demo.opengeo.org:/var/lib/geoserver/geonode-data /var/lib/geoserver
+        rsync -Pr -e 'ssh -p 7777' \
+          user@mapstory.demo.opengeo.org:/var/lib/geoserver/geonode-data /var/lib/geoserver
 
 * Take the PostGIS dump from the demo server using scp:
 
@@ -45,12 +46,17 @@ These docs should be moved to a more appropriate place.
         export DISPLAY=:1
         GEONODE_HOME=/Users/bartvde/opengeo/git/mapstory/geocode
         (cd $GEONODE_HOME/src/geoserver-geonode-ext;
-        MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=256m - XX:CompileCommand=exclude,net/sf/saxon/event/ReceivingContentHandler.startElement" mvn jetty:run -o -Djetty.scanIntervalSeconds=0 -DGEOSERVER_DATA_DIR=/var/lib/geoserver/geonode-data/ -    DGEONODE_BASE_URL=http://localhost:8000 -Djetty.port=8080
-    )
+        MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=256m \
+          -XX:CompileCommand=exclude,net/sf/saxon/event/ReceivingContentHandler.startElement"
+        mvn jetty:run -o -Djetty.scanIntervalSeconds=0 \
+          -DGEOSERVER_DATA_DIR=/var/lib/geoserver/geonode-data/ \
+          -DGEONODE_BASE_URL=http://localhost:8000 -Djetty.port=8080
+         )
 
 * If you are running Tomcat, make sure to change catalina.sh and add:
 
-        CATALINA_OPTS="-Xmx512m -XX:MaxPermSize=128m -XX:CompileCommand=exclude,net/sf/saxon/event/ReceivingContentHandler.startElement"
+        CATALINA_OPTS="-Xmx512m -XX:MaxPermSize=128m \
+          -XX:CompileCommand=exclude,net/sf/saxon/event/ReceivingContentHandler.startElement"
 
 * If you want to use a local geonode-client in debug mode (ant debug -Dapp.port 8081 from the root of the geonode-client directory) then use (do not forget the extra forward slash at the end):
 
