@@ -38,6 +38,41 @@ These docs should be moved to a more appropriate place.
         GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
         GEONODE_CLIENT_LOCATION = "/static/static/"
 
+* To support uploading into postgres and the annotations layer, the following must also be added to the local_settings.py. The final two lines support running tests without using the same db (*don't forget to change user/password to reflect your local setup*). When in doubt, check the config on the dev server. Of course, you also need a PostGIS database named 'geonode_imports':
+
+        DATABASE_ENGINE = 'postgresql_psycopg2'
+        DATABASE_NAME = 'geonode_imports'
+        DATABASE_USER = 'dbuser'
+        DATABASE_PASSWORD = 'password'
+        DATABASE_HOST = 'localhost'
+        DATABASE_PORT = '5432'
+
+        DB_DATASTORE=True
+        DB_DATASTORE_NAME='geonode_imports'
+        DB_DATASTORE_USER=DATABASE_USER
+        DB_DATASTORE_DATABASE='geonode_imports'
+        DB_DATASTORE_PASSWORD=DATABASE_PASSWORD
+        DB_DATASTORE_HOST=DATABASE_HOST
+        DB_DATASTORE_PORT=DATABASE_PORT
+        DB_DATASTORE_TYPE='postgis'
+        DATABASES = {
+          'default': {
+            'ENGINE': 'django.db.backends.postgresql_psycopg2',
+            'NAME': DATABASE_NAME,
+            'USER': DATABASE_USER,
+            'PASSWORD': DATABASE_PASSWORD,
+            'HOST': DATABASE_HOST,
+            'PORT': DATABASE_PORT,
+          }
+        }
+
+        import sys
+        if 'test' in sys.argv:
+          DATABASES['default']['ENGINE'] = 'sqlite3'
+
+
+
+
 * If you run GeoServer on port 8080, you need to also change dev-paste.ini, the setting [app:gsproxy_app] needs to have the right port.
 
 * To run GeoServer and GeoNode using Jetty, go to: mapstory/geonode/src/geoserver-geonode-ext and run ./startup.sh. To use the data directory which has been synced with the dev environment (see above), a slightly modified version of the startup.sh can be used, as an example (this will run GeoServer on port 8080):
