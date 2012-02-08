@@ -12,7 +12,7 @@ These docs should be moved to a more appropriate place.
 
 * Take the PostGIS dump from the demo server using scp:
 
-        scp -p 7777 user@mapstory.demo.opengeo.org:~ischneider/geonode.dump  .
+        scp -P 7777 user@mapstory.demo.opengeo.org:~ischneider/geonode.dump  .
 
 * Create a geonode user (with the same password as on demo/dev, can be retrieved by looking at the HTML source in the GeoServer web admin and searching for passwd) in your local PostGIS database, also create a database called geonode based on the PostGIS template. If you are running the Suite PostGIS, make sure to change the port from 54321 to 5432 using the Dashboard.
 
