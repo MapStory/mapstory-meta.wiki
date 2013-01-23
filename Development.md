@@ -57,7 +57,7 @@ These docs should be moved to a more appropriate place.
         DB_DATASTORE_TYPE='postgis'
         DATABASES = {
           'default': {
-            'ENGINE': 'django.db.backends.postgresql_psycopg2',
+            'ENGINE': 'django.contrib.gis.db.backends.postgis',
             'NAME': DATABASE_NAME,
             'USER': DATABASE_USER,
             'PASSWORD': DATABASE_PASSWORD,
