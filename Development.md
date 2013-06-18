@@ -31,7 +31,7 @@ These docs should be moved to a more appropriate place.
 ### Running MapStory in Development Mode
 
 * Clone GeoNode, check out the mapstory branch, and build as described in the main readme.
-* Clone the mapstory project, activate the GeoNode virtual env (e.g. source ../geonode/bin/activate), and then run the following (**always run manage.py from the mapstory directory**):
+* Clone the mapstory project, activate the GeoNode virtual env (e.g. source ../geonode/bin/activate), and then run the following ( **always run manage.py from the mapstory directory** ):
 
         python manage.py syncdb
         python manage.py collectstatic -v0
@@ -42,7 +42,7 @@ These docs should be moved to a more appropriate place.
         GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
         GEONODE_CLIENT_LOCATION = "/static/static/"
 
-* To support uploading into postgres and the annotations layer, the following must also be added to the local_settings.py. The final two lines support running tests without using the same db (*don't forget to change user/password to reflect your local setup*). When in doubt, check the config on the dev server. Of course, you also need a PostGIS database named 'geonode_imports':
+* To support uploading into postgres and the annotations layer, the following must also be added to the local_settings.py. The final two lines support running tests without using the same db ( **don't forget to change user/password to reflect your local setup** ). When in doubt, check the config on the dev server. Of course, you also need a PostGIS database named 'geonode_imports':
 
         DATABASE_ENGINE = 'postgresql_psycopg2'
         DATABASE_NAME = 'geonode_imports'
