@@ -4,6 +4,8 @@ These docs should be moved to a more appropriate place.
 
 ### Syncing with the Dev environment (PostGIS database and data_dir)
 
+**Syncing is no longer viable as the DB is too big on dev**
+
 * Create a directory under /var/lib/geoserver/geonode-data and give it the appropriate permissions (e.g. the user running Jetty as the owner)
 * Use rsync to get the data_dir from the dev server and put it locally:
 
@@ -24,15 +26,17 @@ These docs should be moved to a more appropriate place.
 
         ./opt/opengeo/pgsql/8.4/scripts/pg_start_server.sh
 
+**Syncing is no longer viable as the DB is too big on dev**
+
 ### Running MapStory in Development Mode
 
 * Clone GeoNode, check out the mapstory branch, and build as described in the main readme.
-* Clone the mapstory project, activate the GeoNode virtual env (e.g. source ../geonode/bin/activate), and then run the following:
+* Clone the mapstory project, activate the GeoNode virtual env (e.g. source ../geonode/bin/activate), and then run the following (**always run manage.py from the mapstory directory**):
 
         python manage.py syncdb
         python manage.py collectstatic -v0
 
-* Create a `local_settings.py` with something like the following (this assumes you are running Tomcat with GeoServer & GeoNetwork):
+* Create a `local_settings.py` with something like the following (this assumes you are running Tomcat with GeoServer):
 
         GEOSERVER_BASE_URL = "http://localhost:8080/geoserver/"
         GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
@@ -101,6 +105,6 @@ These docs should be moved to a more appropriate place.
 
         export PYTHONPATH=../
 
-* Run paster.
+* Run paster from the mapstory directory.
 
         paster serve --reload dev-paste.ini
