@@ -36,11 +36,9 @@ These docs should be moved to a more appropriate place.
         python manage.py syncdb
         python manage.py collectstatic -v0
 
-* Create a `local_settings.py` with something like the following (this assumes you are running Tomcat with GeoServer):
+* Create a `local_settings.py` with something like the following (this assumes you are running Tomcat with GeoServer on port 8080, if not just omit this):
 
         GEOSERVER_BASE_URL = "http://localhost:8080/geoserver/"
-        GEONETWORK_BASE_URL = "http://localhost:8080/geonetwork/"
-        GEONODE_CLIENT_LOCATION = "/static/static/"
 
 * To support uploading into postgres and the annotations layer, the following must also be added to the local_settings.py. The final two lines support running tests without using the same db ( **don't forget to change user/password to reflect your local setup** ). When in doubt, check the config on the dev server. Of course, you also need a PostGIS database named 'geonode_imports':
 
