@@ -30,7 +30,7 @@ These docs should be moved to a more appropriate place.
 
 ### Running MapStory in Development Mode
 
-* Clone GeoNode, check out the mapstory branch, and build as described in the main readme.
+* Clone GeoNode from https://github.com/opengeo/geonode/, check out the mapstory branch, and build as described in the main readme.
 * Clone the mapstory project, activate the GeoNode virtual env (e.g. source ../geonode/bin/activate), and then run the following ( **always run manage.py from the mapstory directory** ):
 
         python manage.py syncdb
